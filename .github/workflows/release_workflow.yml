@@ -29,13 +29,13 @@ jobs:
         token: ${{ secrets.PAT }}
 
     - name: Update Changelog
-      uses: stefanzweifel/changelog-updater-action@f7c43fed0c8760b25199be6eae5c28fc22830ec6 # v1.13.3
+      uses: stefanzweifel/changelog-updater-action@c3660f6019ba507bbd3328a01f623b2b3f7f46ba # v1.13.4
       with:
         latest-version: ${{ github.event.release.tag_name }}
         release-notes: ${{ github.event.release.body }}
 
     - name: Setup Node
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: '.nvmrc'
         cache: yarn
@@ -76,7 +76,7 @@ jobs:
         allowUpdates: true
 
     - name: Commit updated CHANGELOG
-      uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+      uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
       with:
         branch: ${{ github.event.release.target_commitish }}
         commit_message: Update CHANGELOG
